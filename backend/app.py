@@ -22,15 +22,16 @@ CORS(app)
 # Configurations
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'Debrupa@2005'
 app.config['MYSQL_DB'] = 'smart_library'
 app.config['JWT_SECRET_KEY'] = 'super-secret-key'
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'ghoshdebrupa005@gmail.com'
-app.config['MAIL_PASSWORD'] = 'bmuqvjslzrexwths'
-app.config['MAIL_DEFAULT_SENDER'] = 'ghoshdebrupa005@gmail.com'
+app.config['MYSQL_PASSWORD'] = os.getenv("MYSQL_PASSWORD")
+app.config['MAIL_USERNAME'] = os.getenv("EMAIL_USER")
+app.config['MAIL_PASSWORD'] = os.getenv("EMAIL_PASS")
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv("EMAIL_USER")
+
 
 mysql = MySQL(app)
 jwt = JWTManager(app)
@@ -40,7 +41,7 @@ mail = Mail(app)
 last_notification_time = "Never"
 
 # AI Chatbot Config
-genai_client = genai.Client(api_key="AIzaSyB9J5BBUeAogWINRuyZXtv414eAcaO_6IU")
+genai_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Load ML Models
 try:
