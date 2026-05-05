@@ -1,0 +1,6 @@
+Flask==2.3.2
+Flask-Cors==3.0.10
+Flask-MySQLdb==1.0.1
+scikit-learn==1.2.2
+pandas==2.0.1
+numpy==1.24.3
