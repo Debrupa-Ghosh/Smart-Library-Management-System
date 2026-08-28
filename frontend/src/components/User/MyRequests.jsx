@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FileText, Clock, CheckCircle, XCircle, Search, Info } from 'lucide-react';
@@ -11,7 +12,7 @@ const MyRequests = () => {
     const fetchRequests = async () => {
       const token = localStorage.getItem('token');
       try {
-        const res = await axios.get('http://127.0.0.1:5000/api/user/requests', {
+        const res = await axios.get(`${API_BASE_URL}/api/user/requests`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setRequests(res.data);

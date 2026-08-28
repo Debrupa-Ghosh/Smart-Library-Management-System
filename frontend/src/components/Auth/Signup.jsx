@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Book, Mail, Lock, User, Loader } from 'lucide-react';
@@ -15,7 +16,7 @@ const Signup = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://127.0.0.1:5000/api/register', { name, email, password });
+      await axios.post(`${API_BASE_URL}/api/register`, { name, email, password });
       toast.success('Registration successful! Please login.');
       navigate('/login');
     } catch (err) {

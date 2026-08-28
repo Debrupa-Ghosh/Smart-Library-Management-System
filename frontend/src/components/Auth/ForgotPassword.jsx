@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, Key, ArrowLeft, Loader, CheckCircle } from 'lucide-react';
@@ -17,7 +18,7 @@ const ForgotPassword = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://127.0.0.1:5000/api/forgot-password', { email });
+      await axios.post(`${API_BASE_URL}/api/forgot-password`, { email });
       toast.success('OTP sent to your email!');
       setStep(2);
     } catch (err) {
@@ -34,7 +35,7 @@ const ForgotPassword = () => {
     }
     setLoading(true);
     try {
-      await axios.post('http://127.0.0.1:5000/api/reset-password', {
+      await axios.post(`${API_BASE_URL}/api/reset-password`, {
         email,
         otp,
         new_password: newPassword

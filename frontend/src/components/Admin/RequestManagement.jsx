@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Check, X, BookOpen, User, Plus, Search } from 'lucide-react';
@@ -15,9 +16,9 @@ const RequestManagement = () => {
     const headers = { Authorization: `Bearer ${token}` };
     try {
       const [reqRes, bookRes, userRes] = await Promise.all([
-        axios.get('http://127.0.0.1:5000/api/admin/requests', { headers }),
-        axios.get('http://127.0.0.1:5000/api/admin/books', { headers }),
-        axios.get('http://127.0.0.1:5000/api/admin/users', { headers })
+        axios.get(`${API_BASE_URL}/api/admin/requests`, { headers }),
+        axios.get(`${API_BASE_URL}/api/admin/books`, { headers }),
+        axios.get(`${API_BASE_URL}/api/admin/users`, { headers })
       ]);
       setRequests(reqRes.data);
       setBooks(bookRes.data);
@@ -30,7 +31,7 @@ const RequestManagement = () => {
   const handleRequest = async (id, action, book_id, user_id) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/admin/requests', 
+      await axios.post(`${API_BASE_URL}/api/admin/requests`, 
         { request_id: id, action, book_id, user_id },
         { headers: { Authorization: `Bearer ${token}` }}
       );
@@ -43,7 +44,7 @@ const RequestManagement = () => {
     e.preventDefault();
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/admin/issue-manual', manualData, {
+      await axios.post(`${API_BASE_URL}/api/admin/issue-manual`, manualData, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book issued manually');

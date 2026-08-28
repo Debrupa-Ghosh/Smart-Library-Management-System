@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, Shield, Save, Key, RefreshCcw, Camera } from 'lucide-react';
@@ -17,7 +18,7 @@ const AdminProfile = () => {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://127.0.0.1:5000/api/profile', {
+      const res = await axios.get(`${API_BASE_URL}/api/profile`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProfile(res.data);
@@ -31,7 +32,7 @@ const AdminProfile = () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
-      await axios.put('http://127.0.0.1:5000/api/profile', {
+      await axios.put(`${API_BASE_URL}/api/profile`, {
         name: profile.name,
         email: profile.email,
         profile_image: profile.profile_image
@@ -71,7 +72,7 @@ const AdminProfile = () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://127.0.0.1:5000/api/change-password', {
+      await axios.post(`${API_BASE_URL}/api/change-password`, {
         old_password: passwords.old_password,
         new_password: passwords.new_password
       }, {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { IndianRupee, Calculator, RefreshCw, CheckCircle, AlertCircle, Search, X, User, Book, Clock } from 'lucide-react';
@@ -27,7 +28,7 @@ const FineManagement = () => {
   const fetchFineRate = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/settings', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/settings`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setFineRate(res.data.fine_rate);
@@ -39,7 +40,7 @@ const FineManagement = () => {
   const fetchFines = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/fines', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/fines`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setFines(res.data);
@@ -67,7 +68,7 @@ const FineManagement = () => {
     
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://127.0.0.1:5000/api/admin/add-fine', {
+      const res = await axios.post(`${API_BASE_URL}/api/admin/add-fine`, {
         user_id: calcData.userId,
         amount: calculatedTotal
       }, {
@@ -87,7 +88,7 @@ const FineManagement = () => {
   const handleMarkAsPaid = async (fineId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post(`http://127.0.0.1:5000/api/admin/fines/${fineId}/pay`, {}, {
+      await axios.post(`${API_BASE_URL}/api/admin/fines/${fineId}/pay`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Fine marked as paid');

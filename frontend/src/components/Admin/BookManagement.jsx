@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Plus, Edit, Trash2, Search, X } from 'lucide-react';
@@ -14,7 +15,7 @@ const BookManagement = () => {
   const fetchBooks = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/books', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/books`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setBooks(res.data);
@@ -28,12 +29,12 @@ const BookManagement = () => {
     const token = localStorage.getItem('token');
     try {
       if (editingBook) {
-        await axios.put('http://127.0.0.1:5000/api/admin/books', { ...formData, id: editingBook.id }, {
+        await axios.put(`${API_BASE_URL}/api/admin/books`, { ...formData, id: editingBook.id }, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success('Book updated');
       } else {
-        await axios.post('http://127.0.0.1:5000/api/admin/books', formData, {
+        await axios.post(`${API_BASE_URL}/api/admin/books`, formData, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success('Book added');
@@ -49,7 +50,7 @@ const BookManagement = () => {
     if (!window.confirm('Delete this book?')) return;
     const token = localStorage.getItem('token');
     try {
-      await axios.delete(`http://127.0.0.1:5000/api/admin/books?id=${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/admin/books?id=${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book deleted');

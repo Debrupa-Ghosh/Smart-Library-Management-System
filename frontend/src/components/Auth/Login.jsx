@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Book, Mail, Lock, Loader } from 'lucide-react';
@@ -14,7 +15,7 @@ const Login = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await axios.post('http://127.0.0.1:5000/api/login', { email, password });
+      const res = await axios.post(`${API_BASE_URL}/api/login`, { email, password });
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('role', res.data.role);
       localStorage.setItem('user', JSON.stringify(res.data));

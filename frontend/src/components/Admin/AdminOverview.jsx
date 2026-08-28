@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -36,7 +37,7 @@ const AdminOverview = () => {
         return;
       }
       try {
-        const res = await axios.get('http://127.0.0.1:5000/api/admin/stats', {
+        const res = await axios.get(`${API_BASE_URL}/api/admin/stats`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setStats(res.data);

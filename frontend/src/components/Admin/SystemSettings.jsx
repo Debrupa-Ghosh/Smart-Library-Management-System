@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Settings, Save, AlertTriangle, ShieldCheck, Clock, BookOpen, IndianRupee } from 'lucide-react';
@@ -15,7 +16,7 @@ const SystemSettings = () => {
   const fetchSettings = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/settings', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/settings`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setSettings(res.data);
@@ -30,7 +31,7 @@ const SystemSettings = () => {
     setSaving(true);
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/admin/settings', settings, {
+      await axios.post(`${API_BASE_URL}/api/admin/settings`, settings, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('System settings updated successfully');

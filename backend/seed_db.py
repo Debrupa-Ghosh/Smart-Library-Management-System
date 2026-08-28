@@ -1,11 +1,36 @@
+import os
+try:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+except ImportError:
+    pass
 import MySQLdb
 import random
 import datetime
 from passlib.hash import pbkdf2_sha256
+from dotenv import load_dotenv
+load_dotenv()
 
 def seed_data():
+    host = os.getenv("MYSQL_HOST", "localhost")
+    user = os.getenv("MYSQL_USER", "root")
+    passwd = os.getenv("MYSQL_PASSWORD", "")
+    port = int(os.getenv("MYSQL_PORT", 3306))
+    db_name = os.getenv("MYSQL_DB", "smart_library")
+    ssl_req = os.getenv("MYSQL_SSL", "").lower() in ["required", "true", "1"]
+
+    connect_kwargs = {
+        "host": host,
+        "user": user,
+        "passwd": passwd,
+        "port": port,
+        "db": db_name
+    }
+    if ssl_req:
+        connect_kwargs["ssl"] = {"check_hostname": False}
+
     try:
-        db = MySQLdb.connect(host="localhost", user="root", passwd="Debrupa@2005", db="smart_library")
+        db = MySQLdb.connect(**connect_kwargs)
         cursor = db.cursor()
         
         # Clean up old data

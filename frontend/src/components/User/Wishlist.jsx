@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Heart, BookOpen, Search, Info, Sparkles } from 'lucide-react';
@@ -16,7 +17,7 @@ const Wishlist = () => {
     const token = localStorage.getItem('token');
     try {
       setLoading(true);
-      const res = await axios.get('http://127.0.0.1:5000/api/user/wishlist', {
+      const res = await axios.get(`${API_BASE_URL}/api/user/wishlist`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setWishlist(res.data);
@@ -34,7 +35,7 @@ const Wishlist = () => {
     setUnwishedIds(prev => [...prev, bookId]);
     
     try {
-      await axios.delete(`http://127.0.0.1:5000/api/user/wishlist?book_id=${bookId}`, {
+      await axios.delete(`${API_BASE_URL}/api/user/wishlist?book_id=${bookId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -55,7 +56,7 @@ const Wishlist = () => {
   const requestBook = async (bookId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/request', { book_id: bookId }, {
+      await axios.post(`${API_BASE_URL}/api/user/request`, { book_id: bookId }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book requested successfully!');

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { User, Mail, Shield, CheckCircle, XCircle } from 'lucide-react';
@@ -11,7 +12,7 @@ const UserManagement = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/users', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/users`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUsers(res.data);
@@ -24,7 +25,7 @@ const UserManagement = () => {
     const token = localStorage.getItem('token');
     const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
     try {
-      await axios.put('http://127.0.0.1:5000/api/admin/users', 
+      await axios.put(`${API_BASE_URL}/api/admin/users`, 
         { id, status: newStatus }, 
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { 
@@ -33,9 +34,9 @@ const AIModule = () => {
     const headers = { Authorization: `Bearer ${token}` };
     try {
       const [recRes, topRes, demandRes] = await Promise.all([
-        axios.get('http://127.0.0.1:5000/api/admin/ai-recommendations', { headers }),
-        axios.get('http://127.0.0.1:5000/api/admin/top-predicted-books', { headers }),
-        axios.get('http://127.0.0.1:5000/api/admin/demand-prediction', { headers })
+        axios.get(`${API_BASE_URL}/api/admin/ai-recommendations`, { headers }),
+        axios.get(`${API_BASE_URL}/api/admin/top-predicted-books`, { headers }),
+        axios.get(`${API_BASE_URL}/api/admin/demand-prediction`, { headers })
       ]);
       setRecommendations(recRes.data.recommendations);
       setOverdueCount(recRes.data.overdue_count);
@@ -59,7 +60,7 @@ const AIModule = () => {
     setNotifying(true);
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.post('http://127.0.0.1:5000/api/admin/ai-notifications', {}, {
+      const res = await axios.post(`${API_BASE_URL}/api/admin/ai-notifications`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success(res.data.message);
@@ -75,7 +76,7 @@ const AIModule = () => {
     const token = localStorage.getItem('token');
     setApplyingId(rec.id);
     try {
-      const res = await axios.post('http://127.0.0.1:5000/api/admin/apply-recommendation', 
+      const res = await axios.post(`${API_BASE_URL}/api/admin/apply-recommendation`, 
         { id: rec.id, type: rec.type }, 
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState } from 'react';
 import { Send, MessageSquare, AlertCircle } from 'lucide-react';
 import axios from 'axios';
@@ -14,7 +15,7 @@ const ComplaintBox = () => {
     const token = localStorage.getItem('token');
     
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/complaint', 
+      await axios.post(`${API_BASE_URL}/api/user/complaint`, 
         { subject, message },
         { headers: { Authorization: `Bearer ${token}` } }
       );

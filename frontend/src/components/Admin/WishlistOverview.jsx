@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Heart, Search, Filter, ArrowUpDown } from 'lucide-react';
@@ -16,7 +17,7 @@ const WishlistOverview = () => {
   const fetchStats = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/wishlist-stats', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/wishlist-stats`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStats(res.data);

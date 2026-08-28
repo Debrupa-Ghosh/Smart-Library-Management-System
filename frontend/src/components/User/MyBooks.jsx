@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Book, Clock, AlertCircle, CheckCircle, RotateCcw, ArrowRightLeft, Library, Filter, Info } from 'lucide-react';
@@ -16,7 +17,7 @@ const MyBooks = () => {
     const token = localStorage.getItem('token');
     try {
       setLoading(true);
-      const res = await axios.get('http://127.0.0.1:5000/api/user/issued-books', {
+      const res = await axios.get(`${API_BASE_URL}/api/user/issued-books`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setIssuedBooks(res.data);
@@ -31,7 +32,7 @@ const MyBooks = () => {
   const handleRenew = async (issueId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/renew', { issue_id: issueId }, {
+      await axios.post(`${API_BASE_URL}/api/user/renew`, { issue_id: issueId }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book renewed successfully');
@@ -46,7 +47,7 @@ const MyBooks = () => {
   const handleReturn = async (issueId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/return', { issue_id: issueId }, {
+      await axios.post(`${API_BASE_URL}/api/user/return`, { issue_id: issueId }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book returned successfully');

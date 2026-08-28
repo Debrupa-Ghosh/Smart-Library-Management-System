@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -52,7 +53,7 @@ const UserOverview = () => {
   const fetchDashboardData = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/user/dashboard-data', {
+      const res = await axios.get(`${API_BASE_URL}/api/user/dashboard-data`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setData(res.data);
@@ -66,7 +67,7 @@ const UserOverview = () => {
   const fetchNotifications = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/user/notifications', {
+      const res = await axios.get(`${API_BASE_URL}/api/user/notifications`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setNotifications(res.data);
@@ -79,10 +80,10 @@ const UserOverview = () => {
     const token = localStorage.getItem('token');
     try {
       const [booksRes, wishlistRes] = await Promise.all([
-        axios.get('http://127.0.0.1:5000/api/user/books', {
+        axios.get(`${API_BASE_URL}/api/user/books`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        axios.get('http://127.0.0.1:5000/api/user/wishlist', {
+        axios.get(`${API_BASE_URL}/api/user/wishlist`, {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -97,7 +98,7 @@ const UserOverview = () => {
     if (isWished) {
       setRecWishlist(recWishlist.filter(id => String(id) !== String(bookId)));
       try {
-        await axios.delete(`http://127.0.0.1:5000/api/user/wishlist?book_id=${bookId}`, {
+        await axios.delete(`${API_BASE_URL}/api/user/wishlist?book_id=${bookId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success('Removed from Wishlist');
@@ -105,7 +106,7 @@ const UserOverview = () => {
     } else {
       setRecAnimatingId(bookId);
       try {
-        await axios.post('http://127.0.0.1:5000/api/user/wishlist', { book_id: bookId }, {
+        await axios.post(`${API_BASE_URL}/api/user/wishlist`, { book_id: bookId }, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setRecWishlist(prev => [...prev, bookId]);
@@ -123,7 +124,7 @@ const UserOverview = () => {
   const handleRequest = async (bookId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/request', { book_id: bookId }, {
+      await axios.post(`${API_BASE_URL}/api/user/request`, { book_id: bookId }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Request submitted successfully!');

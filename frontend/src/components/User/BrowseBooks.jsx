@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Heart, ChevronLeft, ChevronRight, Search, Sparkles, Filter, Info } from 'lucide-react';
@@ -17,10 +18,10 @@ const BrowseBooks = () => {
       const token = localStorage.getItem('token');
       try {
         const [booksRes, wishlistRes] = await Promise.all([
-          axios.get('http://127.0.0.1:5000/api/user/books', {
+          axios.get(`${API_BASE_URL}/api/user/books`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get('http://127.0.0.1:5000/api/user/wishlist', {
+          axios.get(`${API_BASE_URL}/api/user/wishlist`, {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
@@ -48,7 +49,7 @@ const BrowseBooks = () => {
       setUnclickedId(bookId);
       setTimeout(() => setUnclickedId(null), 1000);
       try {
-        await axios.delete(`http://127.0.0.1:5000/api/user/wishlist?book_id=${bookId}`, {
+        await axios.delete(`${API_BASE_URL}/api/user/wishlist?book_id=${bookId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success('Removed from Wishlist');
@@ -61,7 +62,7 @@ const BrowseBooks = () => {
       // Netflix-style: animate heart fill to red, add to wishlist, revert after 600ms
       setAnimatingId(bookId);
       try {
-        await axios.post('http://127.0.0.1:5000/api/user/wishlist', { book_id: bookId }, {
+        await axios.post(`${API_BASE_URL}/api/user/wishlist`, { book_id: bookId }, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setWishlist(prev => [...prev, bookId]);
@@ -81,7 +82,7 @@ const BrowseBooks = () => {
   const requestBook = async (bookId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://127.0.0.1:5000/api/user/request', { book_id: bookId }, {
+      await axios.post(`${API_BASE_URL}/api/user/request`, { book_id: bookId }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Book requested successfully. It will appear in Admin panel.');

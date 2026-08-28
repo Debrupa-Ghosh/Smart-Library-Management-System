@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { MessageSquare, Eye, Clock, User, X, Send } from 'lucide-react';
@@ -17,7 +18,7 @@ const ComplaintManagement = () => {
   const fetchComplaints = async () => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.get('http://127.0.0.1:5000/api/admin/complaints', {
+      const res = await axios.get(`${API_BASE_URL}/api/admin/complaints`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setComplaints(res.data);
@@ -37,7 +38,7 @@ const ComplaintManagement = () => {
     const token = localStorage.getItem('token');
     try {
       // Update status to 'resolved' when replying
-      await axios.post(`http://127.0.0.1:5000/api/admin/complaints/${selectedComplaint.id}/status`, 
+      await axios.post(`${API_BASE_URL}/api/admin/complaints/${selectedComplaint.id}/status`, 
         { 
           status: 'resolved',
           reply: replyText 
